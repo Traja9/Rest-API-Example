@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="{{ url_for('index') }}">Home</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+    </ul>
+</nav>
+
+<h1>Welcome to Flask with REST API</h1>
+
+<!-- API Fetch Demo -->
+<button onclick="loadData()">Load API Data</button>
+<p id="api-result"></p>
+
+<script>
+function loadData(){
+    fetch("/api/data")
+        .then(r => r.json())
+        .then(d => document.getElementById("api-result").textContent = JSON.stringify(d));
+}
+</script>
+
+</body>
+</html>
+
